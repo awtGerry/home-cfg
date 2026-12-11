@@ -408,18 +408,18 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1796917222,
-        "narHash": "sha256-wm7KvXAwQk/QiEmrrpU6vozyDPSafAStPtG7ik7xzkA=",
-        "owner": "awtGerry",
-        "repo": "vilya",
-        "rev": "a1c21fa92c2b92e8791db880a5f6eb43373a2764",
-        "type": "github"
+        "lastModified": 1796976138,
+        "narHash": "sha256-zAzn6NPZ7w+ehUTWJTY0ZWn7qy4SK+Xkddb8ljrqfhs=",
+        "ref": "refs/heads/main",
+        "rev": "6bd5b2591db203b4968f654d0c63cf821c3b478c",
+        "revCount": 434,
+        "type": "git",
+        "url": "ssh://git@github.com/awtGerry/vilya"
       },
       "original": {
-        "owner": "awtGerry",
-        "repo": "vilya",
-        "rev": "a1c21fa92c2b92e8791db880a5f6eb43373a2764",
-        "type": "github"
+        "rev": "6bd5b2591db203b4968f654d0c63cf821c3b478c",
+        "type": "git",
+        "url": "ssh://git@github.com/awtGerry/vilya"
       }
     }
   },
