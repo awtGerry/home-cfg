@@ -67,6 +67,7 @@
     home.packages = with pkgs; [
       spotify
       inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.grok-bot
+      inputs.vilya.packages.${pkgs.stdenv.hostPlatform.system}.vilya # trae vilya y vilyad
 
       # Bot Screen de Hermes: escritorio por bot que se ve y se toma desde la app.
       # `hermes computer-use screen install` solo sabe de apt/dnf/pacman. Sin el metapaquete

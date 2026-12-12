@@ -108,6 +108,27 @@
         "type": "github"
       }
     },
+    "home-manager_2": {
+      "inputs": {
+        "nixpkgs": [
+          "vilya",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795827905,
+        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1789546076,
@@ -251,7 +272,8 @@
         "programsdb": "programsdb",
         "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
-        "systems": "systems"
+        "systems": "systems",
+        "vilya": "vilya"
       }
     },
     "rust-overlay": {
@@ -266,6 +288,27 @@
         "owner": "oxalica",
         "repo": "rust-overlay",
         "rev": "52db20539ec0ba063479d66092992d9efcf456ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "vilya",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795860178,
+        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
         "type": "github"
       },
       "original": {
@@ -332,6 +375,27 @@
         "owner": "pyproject-nix",
         "repo": "uv2nix",
         "type": "github"
+      }
+    },
+    "vilya": {
+      "inputs": {
+        "home-manager": "home-manager_2",
+        "nixpkgs": "nixpkgs_3",
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1796976138,
+        "narHash": "sha256-zAzn6NPZ7w+ehUTWJTY0ZWn7qy4SK+Xkddb8ljrqfhs=",
+        "ref": "refs/heads/main",
+        "rev": "6bd5b2591db203b4968f654d0c63cf821c3b478c",
+        "revCount": 434,
+        "type": "git",
+        "url": "ssh://git@github.com/awtGerry/vilya"
+      },
+      "original": {
+        "rev": "6bd5b2591db203b4968f654d0c63cf821c3b478c",
+        "type": "git",
+        "url": "ssh://git@github.com/awtGerry/vilya"
       }
     }
   },

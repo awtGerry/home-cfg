@@ -76,6 +76,10 @@
     hermes-agent.inputs.flake-parts.follows = "flake-parts";
     hermes-agent.inputs.home-manager.follows = "home-manager";
 
+    # Terminal vilya + su daemon vilyad. Commit de v1.3.1; usa su propio nixpkgs.
+    # El repo es privado, por eso se baja por ssh.
+    vilya.url = "git+ssh://git@github.com/awtGerry/vilya?rev=6bd5b2591db203b4968f654d0c63cf821c3b478c";
+
     # nixvim.url = "github:nix-community/nixvim";
     # nixvim.inputs.nixpkgs.follows = "nixpkgs";
   };
