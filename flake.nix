@@ -61,6 +61,7 @@
     # Modifica la apariencia de spotify
     # spictify.url = "github:MichaelPachec0/spicetify-nix";
     # spictify.inputs.nixpkgs.follows = "nixpkgs";
+    sonora.url = "github:sonorahq/sonora/nightly"; # probando sonora
 
     # Rust
     rust-overlay.url = "github:oxalica/rust-overlay";

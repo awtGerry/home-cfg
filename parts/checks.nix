@@ -233,6 +233,36 @@
               ''
           );
 
+        # Sonora se compila en Rust (~1400 derivaciones): sin su cache de cachix el switch tarda horas
+        sonora-cache =
+          let
+            nixos = self.nixosConfigurations.artemis.config;
+            home = self.homeConfigurations."gerry@artemis".config;
+            failures = lib.runTests {
+              testSubstitutesFromSonoraCachix = {
+                expr = lib.elem "https://sonora.cachix.org" nixos.nix.settings.extra-substituters;
+                expected = true;
+              };
+              testTrustsSonoraCachixKey = {
+                expr = lib.elem "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q=" nixos.nix.settings.extra-trusted-public-keys;
+                expected = true;
+              };
+              testSonoraEnabledInHome = {
+                expr = home.programs.sonora.enable;
+                expected = true;
+              };
+            };
+          in
+          pkgs.runCommand "sonora-cache" { } (
+            if failures == [ ] then
+              "touch $out"
+            else
+              ''
+                echo ${lib.escapeShellArg (lib.generators.toPretty { } failures)} >&2
+                exit 1
+              ''
+          );
+
         hermes-desktop =
           let
             home = self.homeConfigurations."gerry@artemis".config;

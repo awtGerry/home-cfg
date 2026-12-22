@@ -25,6 +25,11 @@ in
         "root"
         "@wheel"
       ];
+      # Cache de sonora (cliente de musica en Rust): evita compilar ~1400 derivaciones
+      nix.settings.extra-substituters = [ "https://sonora.cachix.org" ];
+      nix.settings.extra-trusted-public-keys = [
+        "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
+      ];
       nix.settings.min-free = lib.mkDefault (5 * gibibyte);
       nix.settings.max-free = lib.mkDefault (25 * gibibyte);
       # nix.settings.allow-import-from-derivation = lib.mkDefault false;

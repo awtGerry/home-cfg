@@ -111,6 +111,14 @@ in
     };
 
     programs = {
+      sonora = {
+        enable = true;
+        settings = {
+          general.provider = "youtube";
+          playback.gapless = true;
+          appearance.theme = "dark";
+        };
+      };
       bat = {
         enable = true;
         # "ansi" hereda los colores del terminal (e-ink -> grises)
