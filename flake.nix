@@ -74,6 +74,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    eac-nix = {
+      url = "github:d1shburn/eac-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Hermes Desktop empaquetado. Fijado al mismo commit que ~/.hermes/hermes-agent
     # (que se actualiza solo): ambos comparten ~/.hermes, subirlos juntos.
     # Sin nixpkgs.follows: hermes-agent parchea patchelf 0.19.2 de su propio lock.
