@@ -83,7 +83,7 @@
     # Hermes Desktop empaquetado. Fijado al mismo commit que ~/.hermes/hermes-agent
     # (que se actualiza solo): ambos comparten ~/.hermes, subirlos juntos.
     # Sin nixpkgs.follows: hermes-agent parchea patchelf 0.19.2 de su propio lock.
-    hermes-agent.url = "github:NousResearch/hermes-agent/b1730c13bf27946c1285d0a4e052fad947140a0d";
+    hermes-agent.url = "github:NousResearch/hermes-agent/5654c0e67bb74b71efec76e48a95b251eda1eba9";
     hermes-agent.inputs.flake-parts.follows = "flake-parts";
     hermes-agent.inputs.home-manager.follows = "home-manager";
 
