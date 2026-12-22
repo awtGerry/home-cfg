@@ -100,6 +100,9 @@ in
 
   environment.systemPackages = [
     pkgs.iptables
+    pkgs.sbctl
+    pkgs.efibootmgr
+    pkgs.tpm2-tools
     # pkgs.libsForQt5.qt5.qtgraphicaleffects
     # pkgs.libsForQt5.qt5.qtwebengine # Insecure package
 

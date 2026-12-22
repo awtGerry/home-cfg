@@ -1,0 +1,71 @@
+--- a/src/controls/private/PrivateActionToolButton.qml
++++ b/src/controls/private/PrivateActionToolButton.qml
+@@ -39,30 +39,58 @@
+ 
+     property T.Menu menu: null
+ 
++    QtObject {
++        id: d
++        property bool incubatingMenu: false
++        property bool destroyed: false
++    }
++
++    Component.onDestruction: d.destroyed = true
++
+     // We create the menu instance only when there are any actual menu items.
+     // This also happens in the background, avoiding slowdowns due to menu item
+     // creation on the main thread.
+     onMenuActionsChanged: {
+         if (menuComponent && menuActions.length > 0) {
+-            if (!menu) {
++            if (!menu && !d.incubatingMenu) {
++                d.incubatingMenu = true
+                 const setupIncubatedMenu = incubatedMenu => {
+-                    menu = incubatedMenu
++                    if (!control || !d || d.destroyed) {
++                        if (incubatedMenu) {
++                            incubatedMenu.destroy()
++                        }
++                        return
++                    }
++                    d.incubatingMenu = false
++                    control.menu = incubatedMenu
+                     // Important: We handle the press on parent in the parent, so ignore it here.
+-                    menu.closePolicy = QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutsideParent
+-                    menu.closed.connect(() => control.checked = false)
+-                    menu.actions = control.menuActions
++                    control.menu.closePolicy = QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutsideParent
++                    control.menu.closed.connect(() => {
++                        if (control) {
++                            control.checked = false
++                        }
++                    })
++                    control.menu.actions = control.menuActions
+                 }
+-                const incubator = menuComponent.incubateObject(control, { actions: menuActions })
+-                if (incubator.status !== Component.Ready) {
++                const actionsSnapshot = []
++                for (let i = 0; i < control.menuActions.length; ++i) {
++                    actionsSnapshot.push(control.menuActions[i])
++                }
++                const incubator = menuComponent.incubateObject(control, { actions: actionsSnapshot })
++                if (incubator.status === Component.Ready) {
++                    setupIncubatedMenu(incubator.object);
++                } else if (incubator.status === Component.Error) {
++                    d.incubatingMenu = false
++                } else {
+                     incubator.onStatusChanged = status => {
+                         if (status === Component.Ready) {
+                             setupIncubatedMenu(incubator.object)
++                        } else if (status === Component.Error && control && d) {
++                            d.incubatingMenu = false
+                         }
+                     }
+-                } else {
+-                    setupIncubatedMenu(incubator.object);
+                 }
+-            } else {
++            } else if (menu) {
+                 menu.actions = menuActions
+             }
+         }

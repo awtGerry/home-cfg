@@ -233,6 +233,72 @@
               ''
           );
 
+        # Sonora se compila en Rust (~1400 derivaciones): sin su cache de cachix el switch tarda horas
+        sonora-cache =
+          let
+            nixos = self.nixosConfigurations.artemis.config;
+            home = self.homeConfigurations."gerry@artemis".config;
+            failures = lib.runTests {
+              testSubstitutesFromSonoraCachix = {
+                expr = lib.elem "https://sonora.cachix.org" nixos.nix.settings.extra-substituters;
+                expected = true;
+              };
+              testTrustsSonoraCachixKey = {
+                expr = lib.elem "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q=" nixos.nix.settings.extra-trusted-public-keys;
+                expected = true;
+              };
+              testSonoraEnabledInHome = {
+                expr = home.programs.sonora.enable;
+                expected = true;
+              };
+            };
+          in
+          pkgs.runCommand "sonora-cache" { } (
+            if failures == [ ] then
+              "touch $out"
+            else
+              ''
+                echo ${lib.escapeShellArg (lib.generators.toPretty { } failures)} >&2
+                exit 1
+              ''
+          );
+
+        # El preset de musica corrige los HyperX Cloud II (medicion de oratory1990 en AutoEq):
+        # suenan de mas en 180 Hz y 8 kHz y tienen un hueco en 4 kHz
+        easyeffects-music =
+          let
+            home = self.homeConfigurations."gerry@artemis".config;
+            preset = home.xdg.dataFile."easyeffects/output/Music & Movies.json".source;
+          in
+          pkgs.runCommand "easyeffects-music" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+            python3 ${./easyeffects-music-check.py} ${preset}
+            touch $out
+          '';
+
+        # Evita SIGSEGV en Qt 6.12 QQmlVMEResolvedList al abrir EasyEffects (Kirigami PrivateActionToolButton)
+        easyeffects-kirigami-fix =
+          let
+            home = self.homeConfigurations."gerry@artemis".config;
+            ee = lib.findFirst (p: (p.meta.mainProgram or null) == "easyeffects") null home.home.packages;
+            unpatchedKirigami = pkgs.kdePackages.kirigami.unwrapped;
+          in
+          pkgs.runCommand "easyeffects-kirigami-fix" { } ''
+            test -n "${if ee == null then "" else toString ee}" || { echo "easyeffects no esta en home.packages" >&2; exit 1; }
+            if grep -aF "${unpatchedKirigami}" "${ee}/bin/easyeffects" >/dev/null; then
+              echo "easyeffects sigue apuntando a kirigami sin parchear: ${unpatchedKirigami}" >&2
+              exit 1
+            fi
+            kirigami_qml="$(tr '\0' '\n' < "${ee}/bin/easyeffects" | grep -oE '/nix/store/[^/]+-kirigami-[0-9][^/]+/lib/qt-6/qml' | head -n1)"
+            qml="$kirigami_qml/org/kde/kirigami/controls/private/PrivateActionToolButton.qml"
+            test -f "$qml" || { echo "falta $qml" >&2; exit 1; }
+            grep -qF "actionsSnapshot" "$qml" || { echo "falta el parche de actionsSnapshot en $qml" >&2; exit 1; }
+            if grep -qF "incubateObject(control, { actions: menuActions })" "$qml"; then
+              echo "$qml todavia pasa menuActions directo a incubateObject" >&2
+              exit 1
+            fi
+            touch $out
+          '';
+
         hermes-desktop =
           let
             home = self.homeConfigurations."gerry@artemis".config;

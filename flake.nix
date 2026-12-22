@@ -61,6 +61,7 @@
     # Modifica la apariencia de spotify
     # spictify.url = "github:MichaelPachec0/spicetify-nix";
     # spictify.inputs.nixpkgs.follows = "nixpkgs";
+    sonora.url = "github:sonorahq/sonora/nightly"; # probando sonora
 
     # Rust
     rust-overlay.url = "github:oxalica/rust-overlay";
@@ -69,10 +70,20 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    eac-nix = {
+      url = "github:d1shburn/eac-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Hermes Desktop empaquetado. Fijado al mismo commit que ~/.hermes/hermes-agent
     # (que se actualiza solo): ambos comparten ~/.hermes, subirlos juntos.
     # Sin nixpkgs.follows: hermes-agent parchea patchelf 0.19.2 de su propio lock.
-    hermes-agent.url = "github:NousResearch/hermes-agent/b1730c13bf27946c1285d0a4e052fad947140a0d";
+    hermes-agent.url = "github:NousResearch/hermes-agent/5654c0e67bb74b71efec76e48a95b251eda1eba9";
     hermes-agent.inputs.flake-parts.follows = "flake-parts";
     hermes-agent.inputs.home-manager.follows = "home-manager";
 

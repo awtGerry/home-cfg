@@ -13,6 +13,27 @@ let
   cfg = config.profiles.base;
   isDark = config.theme.variant == "dark";
   isEinkLight = config.theme.isEink && config.theme.variant == "light";
+
+  # Workaround for SIGSEGV in Qt 6.12 QQmlVMEResolvedList triggered by Kirigami
+  # PrivateActionToolButton.qml passing a live QQmlListProperty into incubateObject.
+  kirigamiPatched = pkgs.kdePackages.kirigami.unwrapped.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      ./easyeffects/kirigami-private-action-tool-button-menu-lifetime.patch
+    ];
+  });
+  easyeffectsPatched =
+    (pkgs.replaceDirectDependencies {
+      drv = pkgs.easyeffects;
+      replacements = [
+        {
+          oldDependency = pkgs.kdePackages.kirigami.unwrapped;
+          newDependency = kirigamiPatched;
+        }
+      ];
+    })
+    // {
+      inherit (pkgs.easyeffects) pname version meta;
+    };
 in
 {
   options.profiles.base = {
@@ -110,7 +131,26 @@ in
       };
     };
 
+    xdg.dataFile = {
+      "easyeffects/output/Music & Movies.json" = {
+        source = ./easyeffects/music-movies.json;
+        force = true;
+      };
+      "easyeffects/output/Games & Basic.json" = {
+        source = ./easyeffects/games-basic.json;
+        force = true;
+      };
+    };
+
     programs = {
+      sonora = {
+        enable = true;
+        settings = {
+          general.provider = "youtube";
+          playback.gapless = true;
+          appearance.theme = "dark";
+        };
+      };
       bat = {
         enable = true;
         # "ansi" hereda los colores del terminal (e-ink -> grises)
@@ -229,7 +269,7 @@ in
         duf
         # neofetch
         xdotool
-        easyeffects
+        easyeffectsPatched
 
         maim
         xclip
