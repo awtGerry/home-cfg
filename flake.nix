@@ -69,6 +69,11 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Hermes Desktop empaquetado. Fijado al mismo commit que ~/.hermes/hermes-agent
     # (que se actualiza solo): ambos comparten ~/.hermes, subirlos juntos.
     # Sin nixpkgs.follows: hermes-agent parchea patchelf 0.19.2 de su propio lock.
